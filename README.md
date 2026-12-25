@@ -202,3 +202,15 @@ python -m silent_frequency upload --output renders/season_01_episode_01.mp4 --pr
 ```
 
 Public publication requires both `--privacy public` and `--confirm-public`. Do not use those flags unless public release has been specifically approved. The upload command is never called by GitHub Actions. YouTube API quota and account eligibility still apply; this project does not pay for quota or services.
+
+
+## Cloud-first, zero-cost Shorts builder (no PC setup)
+
+The project now includes a GitHub Actions renderer that runs on GitHub-hosted Ubuntu. It creates three original vertical analog-horror Shorts using procedural Pillow artwork, FFmpeg motion, procedural ambience, and eSpeak NG scratch dialogue. It does not call a paid API, require a local PC/GPU, or need an account with an image-generation provider.
+
+Run it from **GitHub → Actions → Build The Silent Frequency Shorts → Run workflow**. When the run finishes, download the `silent-frequency-shorts` artifact from the run page. The artifact contains:
+- `camera_09.mp4`
+- `the_voice.mp4`
+- `subject_017.mp4`
+
+The workflow also runs after relevant renderer changes are pushed to `main`. GitHub-hosted runners have time, storage, and usage limits; this is a deliberately lightweight graphic analog-horror style, not photorealistic 3D. The generated eSpeak voices are scratch narration and should be reviewed before public release. Artifacts expire after seven days, so download finished outputs in time. The workflow does not publish to YouTube.
