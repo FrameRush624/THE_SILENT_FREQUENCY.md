@@ -39,6 +39,6 @@ To render locally, explicitly set `SF_DRY_RUN=false` and add `--execute`:
 SF_DRY_RUN=false python -m silent_frequency render --format landscape --execute
 ```
 
-Outputs default to `renders/season_01_episode_01.mp4`. Shorts use `--format vertical` and a Shorts manifest. FFmpeg must be installed and available on PATH.
+Outputs default to `renders/season_01_episode_01.mp4`; when scenes contain `caption` text, a matching `.srt` subtitle sidecar is written beside the video. Scene durations drive both the video timing and subtitle timing. Shorts use `--format vertical` and a Shorts manifest. FFmpeg must be installed and available on PATH.
 
 **Safety:** Rendering is local and opt-in. This stage does not generate AI images/voices, spend money, or upload/publish to YouTube. YouTube publishing remains disabled.
