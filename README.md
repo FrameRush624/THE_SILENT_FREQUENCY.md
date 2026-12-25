@@ -25,6 +25,9 @@ Add an `image` path to every scene in the episode JSON. Paths are relative to th
 }
 ```
 
+## Episode 1 visual and sound blueprint
+`content/episodes/season_01_episode_01_asset_plan.json` contains 12 scene-specific image prompts, camera directions, continuity rules, negative prompts, and sound cue notes. Use the global visual rules for every generated image. Keep text out of generated images; add timestamps, archive labels, and dialogue in post-production. The blueprint is a production guide, not generated media.
+
 ## Render safely
 Preview the render plan first (no video is created):
 
