@@ -7,25 +7,29 @@
       "name": "Radio in the Dark",
       "duration_seconds": 8,
       "image": "../../../assets/shorts/short_02_the_voice/scene_01.png",
-      "caption": "INCOMING TRANSMISSION"
+      "caption": "INCOMING TRANSMISSION",
+      "audio": "../../../assets/audio/scenes/short_02_the_voice_scene_01.wav"
     },
     {
       "name": "Signal Lock",
       "duration_seconds": 8,
       "image": "../../../assets/shorts/short_02_the_voice/scene_02.png",
-      "caption": "SIGNAL SOURCE: UNKNOWN"
+      "caption": "SIGNAL SOURCE: UNKNOWN",
+      "audio": "../../../assets/audio/scenes/short_02_the_voice_scene_02.wav"
     },
     {
       "name": "Daniel's Voice",
       "duration_seconds": 10,
       "image": "../../../assets/shorts/short_02_the_voice/scene_03.png",
-      "caption": "DON'T LET ETHAN COME HERE."
+      "caption": "DON'T LET ETHAN COME HERE.",
+      "audio": "../../../assets/audio/scenes/short_02_the_voice_scene_03.wav"
     },
     {
       "name": "Someone Listening",
       "duration_seconds": 9,
       "image": "../../../assets/shorts/short_02_the_voice/scene_04.png",
-      "caption": "WHO IS LISTENING?"
+      "caption": "WHO IS LISTENING?",
+      "audio": "../../../assets/audio/scenes/short_02_the_voice_scene_04.wav"
     }
   ]
 }
