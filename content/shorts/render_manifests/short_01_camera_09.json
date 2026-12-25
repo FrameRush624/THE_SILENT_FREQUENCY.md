@@ -7,25 +7,29 @@
       "name": "Empty Corridor",
       "duration_seconds": 7,
       "image": "../../../assets/shorts/short_01_camera_09/scene_01.png",
-      "caption": "BLACKWOOD FACILITY — CAMERA 09"
+      "caption": "BLACKWOOD FACILITY — CAMERA 09",
+      "audio": "../../../assets/audio/scenes/short_01_camera_09_scene_01.wav"
     },
     {
       "name": "Motion Alert",
       "duration_seconds": 8,
       "image": "../../../assets/shorts/short_01_camera_09/scene_02.png",
-      "caption": "MOTION DETECTED"
+      "caption": "MOTION DETECTED",
+      "audio": "../../../assets/audio/scenes/short_01_camera_09_scene_02.wav"
     },
     {
       "name": "Closer Frame",
       "duration_seconds": 10,
       "image": "../../../assets/shorts/short_01_camera_09/scene_03.png",
-      "caption": "NO MOVEMENT WAS RECORDED."
+      "caption": "NO MOVEMENT WAS RECORDED.",
+      "audio": "../../../assets/audio/scenes/short_01_camera_09_scene_03.wav"
     },
     {
       "name": "Direct Warning",
       "duration_seconds": 10,
       "image": "../../../assets/shorts/short_01_camera_09/scene_04.png",
-      "caption": "YOU'RE NOT SUPPOSED TO SEE ME."
+      "caption": "YOU'RE NOT SUPPOSED TO SEE ME.",
+      "audio": "../../../assets/audio/scenes/short_01_camera_09_scene_04.wav"
     }
   ]
 }
