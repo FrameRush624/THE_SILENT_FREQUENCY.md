@@ -1,0 +1,16 @@
+{
+  "project":"The Silent Frequency",
+  "episode_id":"short_02_the_voice",
+  "global_visual_rules":{
+    "style":"photorealistic 3D game-cinematic analog horror, vertical 9:16, late-1990s analog audio equipment, muted charcoal and sickly fluorescent tones, realistic materials",
+    "continuity":"Daniel is heard only as a filtered radio voice; do not show him clearly. Ethan's apartment is contemporary but modest, rain-streaked window, vintage radio on desk.",
+    "negative_prompt":"cartoon, anime, illustration, gore, blood, readable generated text, subtitles, watermark, logo, futuristic holograms, exaggerated paranormal effects",
+    "text_policy":"Add waveform, captions and title cards in editing; no legible text generated inside images."
+  },
+  "scenes":[
+    {"scene_id":1,"name":"Radio in the Dark","visual_prompt":"Vertical cinematic close-up of an old portable shortwave radio on a desk in a dark Pennsylvania apartment at night, one dim amber tuning light, rain on window in background, shallow depth of field, realistic dust and worn plastic.","camera":"Slow controlled push toward radio speaker.","audio_cues":["soft rain against glass","low electrical hum","radio static fades in"]},
+    {"scene_id":2,"name":"Signal Lock","visual_prompt":"Same radio and desk, tuning indicator glowing slightly brighter, analog frequency dial out of focus, dark empty room behind, no people visible, tense realistic low-key lighting.","camera":"Macro slide across tuning dial toward speaker grille.","audio_cues":["radio interference narrows into a weak signal","short burst of interference","breath-like noise buried in static"]},
+    {"scene_id":3,"name":"Daniel's Voice","visual_prompt":"Tight vertical macro shot of radio speaker grille vibrating subtly, tiny dust particles, background falls into near-black, no supernatural visual effects, realistic cinematic detail.","camera":"Locked macro shot with barely perceptible push-in.","audio_cues":["Daniel, male voice aged and narrow-band filtered: Don't let Ethan come here.","static swells under the last word","abrupt tape-stop effect"]},
+    {"scene_id":4,"name":"Someone Listening","visual_prompt":"Wider vertical view of the same empty apartment and radio in foreground; deep hallway behind it appears empty but is swallowed by darkness, no visible figure, unsettling negative space.","camera":"Slow rack focus from radio to the dark hallway; hold.","audio_cues":["room tone only","one faint floorboard creak from unseen source","caption beat: WHO IS LISTENING?"]}
+  ]
+}
