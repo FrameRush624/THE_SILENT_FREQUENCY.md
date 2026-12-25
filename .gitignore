@@ -13,3 +13,5 @@ dist/
 *.wav
 *.mp3
 assets/generated/
+models/piper/*.onnx
+models/piper/*.onnx.json
