@@ -90,14 +90,15 @@ def render_video(plan: RenderPlan, output_path: str | Path) -> Path:
             command = [ffmpeg, "-y", "-loop", "1", "-i", str(scene.image)]
             if scene.audio:
                 command += ["-i", str(scene.audio)]
-            command += ["-vf", zoom_filter, "-t", str(scene.duration),
-                        "-c:v", "libx264", "-preset", "medium", "-crf", "21"]
-            if scene.audio:
-                command += ["-map", "0:v:0", "-map", "1:a:0", "-c:a", "aac",
-                            "-af", "apad", "-shortest"]
             else:
-                command += ["-an"]
-            command += ["-movflags", "+faststart", str(segment)]
+                command += ["-f", "lavfi", "-i", "anullsrc=channel_layout=mono:sample_rate=44100"]
+            command += [
+                "-vf", zoom_filter, "-t", str(scene.duration),
+                "-map", "0:v:0", "-map", "1:a:0",
+                "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+                "-c:a", "aac", "-ar", "44100", "-ac", "1",
+                "-af", "apad", "-movflags", "+faststart", str(segment),
+            ]
             subprocess.run(command, check=True, capture_output=True, text=True)
             segment_paths.append(segment)
 
