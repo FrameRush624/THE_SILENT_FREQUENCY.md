@@ -174,3 +174,19 @@ python -m silent_frequency generate-shorts-images --checkpoint YOUR_LOCAL_CHECKP
 ```
 
 The image adapter uses ComfyUI's local `/prompt`, `/history/{prompt_id}`, and `/view` API routes. Generation speed and quality depend on your PC and chosen model. The project does not download a model automatically or assume that a model is commercially licensed.
+
+
+## YouTube upload (explicit, private by default)
+
+The project includes an optional official YouTube Data API uploader. It is not run by CI and never publishes automatically.
+
+1. Install the optional client: `python -m pip install -e ".[youtube]"`.
+2. In Google Cloud, create a Desktop App OAuth client for the YouTube Data API and save its JSON locally as `client_secret.json`. Never commit it.
+3. Run `python -m silent_frequency youtube-auth` and complete Google's browser consent. This creates a local `.env.local` file containing the refresh token. Keep it private.
+4. After the video and captions exist, set `SF_DRY_RUN=false` in your local environment file, then run an explicit private upload:
+
+```bash
+python -m silent_frequency upload --output renders/season_01_episode_01.mp4 --privacy private
+```
+
+Public publication requires both `--privacy public` and `--confirm-public`. Do not use those flags unless public release has been specifically approved. The upload command is never called by GitHub Actions. YouTube API quota and account eligibility still apply; this project does not pay for quota or services.
