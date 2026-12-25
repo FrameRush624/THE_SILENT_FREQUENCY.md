@@ -38,3 +38,31 @@ def test_synthesize_voice_script_requires_local_model(tmp_path: Path, monkeypatc
 
     with pytest.raises(FileNotFoundError, match="Piper model not found"):
         voice.synthesize_voice_script(script, tmp_path / "out")
+
+def test_synthesize_espeak_script_uses_local_engine(tmp_path: Path, monkeypatch):
+    script = tmp_path / "lines.json"
+    script.write_text(json.dumps({
+        "lines": [
+            {"id": "daniel_warning", "voice": "en-us", "speed": 125, "text": "Do not come here."}
+        ]
+    }), encoding="utf-8")
+    monkeypatch.setattr(voice.shutil, "which", lambda _: "espeak-ng")
+
+    def fake_run(args, **kwargs):
+        output = Path(args[args.index("-w") + 1])
+        output.write_bytes(b"fake wav")
+
+    monkeypatch.setattr(voice.subprocess, "run", fake_run)
+    outputs = voice.synthesize_espeak_script(script, tmp_path / "out")
+    assert outputs[0].name == "daniel_warning.wav"
+    assert outputs[0].is_file()
+
+
+def test_synthesize_espeak_rejects_unsafe_speed(tmp_path: Path, monkeypatch):
+    script = tmp_path / "lines.json"
+    script.write_text(json.dumps({
+        "lines": [{"id": "line", "speed": 300, "text": "Hello"}]
+    }), encoding="utf-8")
+    monkeypatch.setattr(voice.shutil, "which", lambda _: "espeak-ng")
+    with pytest.raises(ValueError, match="speed"):
+        voice.synthesize_espeak_script(script, tmp_path / "out")
