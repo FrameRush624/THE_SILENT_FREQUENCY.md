@@ -119,3 +119,16 @@ python -m silent_frequency generate-sfx
 ```
 
 The command writes six reusable mono WAV effects to `assets/audio/sfx/`: radio static, fluorescent hum, low-frequency drone, CCTV alert beep, analog glitch, and apartment room tone. These are sound-design layers, not character dialogue or final mixes.
+
+
+## Local dialogue synthesis (optional, free)
+
+Dialogue can be synthesized offline with the open-source Piper CLI. Install Piper locally and download an ONNX voice model plus its matching JSON config. Check the individual voice model card before using it in monetized YouTube content; voice licenses can differ.
+
+The dialogue list is in `content/audio/voice_lines.json`. Update each `model` path to the ONNX file you have placed under `models/piper/`, then run:
+
+```bash
+python -m silent_frequency voice
+```
+
+The generated WAV files are written to `assets/audio/voices/`. No cloud TTS endpoint or paid API is used. Piper installation and usage reference: https://github.com/networkedaudio/piperTTS
