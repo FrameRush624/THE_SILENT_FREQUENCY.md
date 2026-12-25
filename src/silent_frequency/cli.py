@@ -2,16 +2,42 @@
 import argparse
 from .config import Settings
 from .continuity import validate_canon
+from .renderer import load_render_plan, render_video
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="silent-frequency")
-    parser.add_argument("command", choices=["validate", "status"], nargs="?", default="status")
+    parser.add_argument("command", choices=["validate", "status", "render"], nargs="?", default="status")
+    parser.add_argument("--manifest", default="content/episodes/season_01_episode_01.json")
+    parser.add_argument("--output", default="renders/season_01_episode_01.mp4")
+    parser.add_argument("--format", choices=["landscape", "vertical"], default="landscape")
+    parser.add_argument("--execute", action="store_true", help="perform rendering; otherwise only show the plan")
     args = parser.parse_args()
     settings = Settings.from_env()
     if args.command == "status":
         print(f"Environment: {settings.environment}")
         print(f"Mode: {'DRY RUN' if settings.dry_run else 'LIVE'}")
         print("Publishing: disabled in M1")
+        return 0
+    if args.command == "render":
+        plan = load_render_plan(args.manifest, args.format)
+        print(f"Format: {plan.width}x{plan.height} at {plan.fps} fps")
+        print(f"Scenes: {len(plan.scenes)}")
+        for scene in plan.scenes:
+            print(f"- {scene.name}: {scene.duration:g}s | image={scene.image}")
+        if plan.missing:
+            print("Missing media:")
+            for path in plan.missing:
+                print(f"- {path}")
+            return 2
+        if not args.execute:
+            print("Dry plan only. Add --execute to render after supplying all scene images.")
+            return 0
+        if settings.dry_run:
+            print("Rendering blocked: set SF_DRY_RUN=false locally to enable an explicit render.")
+            return 3
+        result = render_video(plan, args.output)
+        print(f"Rendered: {result}")
         return 0
     findings = validate_canon()
     if findings:
@@ -21,6 +47,7 @@ def main() -> int:
     print("Canon validation passed.")
     print("Mode:", "DRY RUN" if settings.dry_run else "LIVE")
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())
