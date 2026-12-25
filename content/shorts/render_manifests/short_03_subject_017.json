@@ -6,28 +6,28 @@
     {
       "name": "Archive Drawer",
       "duration_seconds": 9,
-      "image": "../../../assets/shorts/short_03_subject_017/scene_01.png",
+      "image": "../../../assets/generated/short_03_subject_017/scene_01.png",
       "caption": "BLACKWOOD RESEARCH FACILITY",
       "audio": "../../../assets/audio/scenes/short_03_subject_017_scene_01.wav"
     },
     {
       "name": "The Folder",
       "duration_seconds": 9,
-      "image": "../../../assets/shorts/short_03_subject_017/scene_02.png",
+      "image": "../../../assets/generated/short_03_subject_017/scene_02.png",
       "caption": "SUBJECT 017",
       "audio": "../../../assets/audio/scenes/short_03_subject_017_scene_02.wav"
     },
     {
       "name": "The Name",
       "duration_seconds": 11,
-      "image": "../../../assets/shorts/short_03_subject_017/scene_03.png",
+      "image": "../../../assets/generated/short_03_subject_017/scene_03.png",
       "caption": "ETHAN COLE — ARCHIVE CREATED: 1974",
       "audio": "../../../assets/audio/scenes/short_03_subject_017_scene_03.wav"
     },
     {
       "name": "The Photograph",
       "duration_seconds": 11,
-      "image": "../../../assets/shorts/short_03_subject_017/scene_04.png",
+      "image": "../../../assets/generated/short_03_subject_017/scene_04.png",
       "caption": "THE FILE PREDATES HIS BIRTH.",
       "audio": "../../../assets/audio/scenes/short_03_subject_017_scene_04.wav"
     }
