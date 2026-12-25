@@ -1,8 +1,10 @@
 """Command-line entry point."""
 import argparse
+from pathlib import Path
 from .config import Settings
 from .continuity import validate_canon
 from .renderer import load_render_plan, render_video
+from .subtitles import generate_srt
 
 
 def main() -> int:
@@ -30,14 +32,25 @@ def main() -> int:
             for path in plan.missing:
                 print(f"- {path}")
             return 2
+        captions = generate_srt(args.manifest)
+        subtitle_path = Path(args.output).with_suffix(".srt")
+        if captions:
+            print(f"Caption sidecar: {subtitle_path}")
+        else:
+            print("No scene captions found in manifest.")
         if not args.execute:
             print("Dry plan only. Add --execute to render after supplying all scene images.")
             return 0
         if settings.dry_run:
-            print("Rendering blocked: set SF_DRY_RUN=false locally to enable an explicit render.")
+            print("Rendering blocked: SF_DRY_RUN is enabled. Set it to false locally for an explicit render.")
             return 3
         result = render_video(plan, args.output)
+        if captions:
+            subtitle_path.parent.mkdir(parents=True, exist_ok=True)
+            subtitle_path.write_text(captions, encoding="utf-8")
         print(f"Rendered: {result}")
+        if captions:
+            print(f"Captions: {subtitle_path}")
         return 0
     findings = validate_canon()
     if findings:
