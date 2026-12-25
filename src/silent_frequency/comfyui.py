@@ -9,6 +9,13 @@ from pathlib import Path
 from typing import Any
 
 
+
+def _validate_local_server(base_url: str) -> None:
+    host = urllib.parse.urlparse(base_url).hostname
+    if host not in {"127.0.0.1", "localhost", "::1"}:
+        raise ValueError("ComfyUI must run locally; remote image services are not allowed by the 0 TL project rule")
+
+
 def build_workflow(
     prompt: str,
     negative_prompt: str,
@@ -61,6 +68,7 @@ def generate_scene_image(
     cfg: float = 6.5,
     timeout: int = 900,
 ) -> Path:
+    _validate_local_server(base_url)
     workflow = build_workflow(prompt, negative_prompt, checkpoint, width, height, seed, steps, cfg)
     queued = _request_json(base_url.rstrip("/") + "/prompt", {"prompt": workflow}, timeout=30)
     prompt_id = queued.get("prompt_id")
