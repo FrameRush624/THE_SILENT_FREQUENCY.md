@@ -1,0 +1,16 @@
+{
+  "mixes": [
+    {"output":"../../assets/audio/scenes/short_01_scene_01.wav","tracks":[{"path":"../../assets/audio/sfx/radio_static.wav","gain":0.7},{"path":"../../assets/audio/sfx/fluorescent_hum.wav","gain":0.45}]},
+    {"output":"../../assets/audio/scenes/short_01_scene_02.wav","tracks":[{"path":"../../assets/audio/sfx/cctv_alert_beep.wav","gain":0.8},{"path":"../../assets/audio/sfx/radio_static.wav","gain":0.45}]},
+    {"output":"../../assets/audio/scenes/short_01_scene_03.wav","tracks":[{"path":"../../assets/audio/sfx/analog_glitch.wav","gain":0.7},{"path":"../../assets/audio/sfx/low_frequency_drone.wav","gain":0.55}]},
+    {"output":"../../assets/audio/scenes/short_01_scene_04.wav","tracks":[{"path":"../../assets/audio/sfx/radio_static.wav","gain":0.35},{"path":"../../assets/audio/voices/unknown_03_camera09.wav","gain":1.0}]},
+    {"output":"../../assets/audio/scenes/short_02_scene_01.wav","tracks":[{"path":"../../assets/audio/sfx/apartment_roomtone.wav","gain":0.5},{"path":"../../assets/audio/sfx/radio_static.wav","gain":0.5}]},
+    {"output":"../../assets/audio/scenes/short_02_scene_02.wav","tracks":[{"path":"../../assets/audio/sfx/fluorescent_hum.wav","gain":0.35},{"path":"../../assets/audio/sfx/analog_glitch.wav","gain":0.4}]},
+    {"output":"../../assets/audio/scenes/short_02_scene_03.wav","tracks":[{"path":"../../assets/audio/sfx/radio_static.wav","gain":0.35},{"path":"../../assets/audio/voices/daniel_short_warning.wav","gain":1.0}]},
+    {"output":"../../assets/audio/scenes/short_02_scene_04.wav","tracks":[{"path":"../../assets/audio/sfx/apartment_roomtone.wav","gain":0.5},{"path":"../../assets/audio/sfx/low_frequency_drone.wav","gain":0.35}]},
+    {"output":"../../assets/audio/scenes/short_03_scene_01.wav","tracks":[{"path":"../../assets/audio/sfx/fluorescent_hum.wav","gain":0.55},{"path":"../../assets/audio/sfx/analog_glitch.wav","gain":0.15}]},
+    {"output":"../../assets/audio/scenes/short_03_scene_02.wav","tracks":[{"path":"../../assets/audio/sfx/apartment_roomtone.wav","gain":0.3},{"path":"../../assets/audio/sfx/low_frequency_drone.wav","gain":0.4}]},
+    {"output":"../../assets/audio/scenes/short_03_scene_03.wav","tracks":[{"path":"../../assets/audio/sfx/low_frequency_drone.wav","gain":0.6},{"path":"../../assets/audio/sfx/analog_glitch.wav","gain":0.25}]},
+    {"output":"../../assets/audio/scenes/short_03_scene_04.wav","tracks":[{"path":"../../assets/audio/sfx/apartment_roomtone.wav","gain":0.25},{"path":"../../assets/audio/sfx/low_frequency_drone.wav","gain":0.5}]}
+  ]
+}
