@@ -54,3 +54,22 @@ def test_generate_from_asset_plan_uses_vertical_scene_prompts(tmp_path: Path, mo
     assert all(call[3:] == (720, 1280) for call in calls)
     assert "same character" in calls[0][0]
     assert calls[0][1] == "text, watermark"
+
+def test_comfyui_remote_server_is_blocked():
+    with pytest.raises(ValueError, match="must run locally"):
+        comfyui.generate_scene_image(
+            "prompt", "negative", "model.safetensors", "out.png",
+            base_url="https://hosted.example.com",
+        )
+
+
+def test_comfyui_accepts_loopback_server_url(monkeypatch, tmp_path: Path):
+    monkeypatch.setattr(comfyui, "_request_json", lambda *args, **kwargs: {"prompt_id": "job"})
+    def fail_history(*args, **kwargs):
+        raise AssertionError("test should stop before polling")
+    monkeypatch.setattr(comfyui, "_request_json", lambda *args, **kwargs: {"prompt_id": "job"})
+    with pytest.raises(TimeoutError):
+        comfyui.generate_scene_image(
+            "prompt", "negative", "model.safetensors", tmp_path / "out.png",
+            base_url="http://127.0.0.1:8188", timeout=0,
+        )
