@@ -1,15 +1,95 @@
 {
-  "notes": "Local Piper-only dialogue synthesis. Replace each model path with a downloaded ONNX voice model whose model-card license permits your intended YouTube use. Paths are relative to this file.",
+  "notes": "Offline eSpeak NG supports the free scratch/preview voices and per-line voice, speed and pitch settings. For Piper, replace placeholder model paths with individually licensed local ONNX models; review every model license before monetized use.",
   "lines": [
-    {"id":"daniel_01_signal","speaker":"Daniel","model":"../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx","text":"Ethan... can you hear me?"},
-    {"id":"ethan_01_response","speaker":"Ethan","model":"../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx","text":"That's impossible. Daniel?"},
-    {"id":"daniel_02_warning","speaker":"Daniel","model":"../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx","text":"You already came here once."},
-    {"id":"dr_hart_01_warning","speaker":"Dr Hart","model":"../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx","text":"If you hear him again, do not answer."},
-    {"id":"unknown_01_whisper","speaker":"Unknown","model":"../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx","text":"He's not alone."},
-    {"id":"unknown_02_recording","speaker":"Unknown Male","model":"../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx","text":"He's listening again."},
-    {"id":"ethan_02_decision","speaker":"Ethan","model":"../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx","text":"I'm going to Blackwood."},
-    {"id":"daniel_03_final","speaker":"Daniel","model":"../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx","text":"You're too late. He's already here."},
-    {"id":"unknown_03_camera09","speaker":"Unknown Whisper","model":"../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx","text":"You're not supposed to see me."},
-    {"id":"daniel_short_warning","speaker":"Daniel","model":"../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx","text":"Don't let Ethan come here."}
+    {
+      "id": "daniel_01_signal",
+      "speaker": "Daniel",
+      "model": "../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx",
+      "text": "Ethan... can you hear me?",
+      "voice": "en-us+m2",
+      "speed": 118,
+      "pitch": 38
+    },
+    {
+      "id": "ethan_01_response",
+      "speaker": "Ethan",
+      "model": "../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx",
+      "text": "That's impossible. Daniel?",
+      "voice": "en-us+m3",
+      "speed": 145,
+      "pitch": 48
+    },
+    {
+      "id": "daniel_02_warning",
+      "speaker": "Daniel",
+      "model": "../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx",
+      "text": "You already came here once.",
+      "voice": "en-us+m2",
+      "speed": 118,
+      "pitch": 38
+    },
+    {
+      "id": "dr_hart_01_warning",
+      "speaker": "Dr Hart",
+      "model": "../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx",
+      "text": "If you hear him again, do not answer.",
+      "voice": "en-us+f3",
+      "speed": 132,
+      "pitch": 57
+    },
+    {
+      "id": "unknown_01_whisper",
+      "speaker": "Unknown",
+      "model": "../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx",
+      "text": "He's not alone.",
+      "voice": "en-us+m1",
+      "speed": 108,
+      "pitch": 27
+    },
+    {
+      "id": "unknown_02_recording",
+      "speaker": "Unknown Male",
+      "model": "../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx",
+      "text": "He's listening again.",
+      "voice": "en-us+m1",
+      "speed": 108,
+      "pitch": 27
+    },
+    {
+      "id": "ethan_02_decision",
+      "speaker": "Ethan",
+      "model": "../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx",
+      "text": "I'm going to Blackwood.",
+      "voice": "en-us+m3",
+      "speed": 145,
+      "pitch": 48
+    },
+    {
+      "id": "daniel_03_final",
+      "speaker": "Daniel",
+      "model": "../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx",
+      "text": "You're too late. He's already here.",
+      "voice": "en-us+m2",
+      "speed": 118,
+      "pitch": 38
+    },
+    {
+      "id": "unknown_03_camera09",
+      "speaker": "Unknown Whisper",
+      "model": "../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx",
+      "text": "You're not supposed to see me.",
+      "voice": "en-us+m1",
+      "speed": 108,
+      "pitch": 27
+    },
+    {
+      "id": "daniel_short_warning",
+      "speaker": "Daniel",
+      "model": "../../models/piper/YOUR_COMMERCIAL_LICENSED_VOICE.onnx",
+      "text": "Don't let Ethan come here.",
+      "voice": "en-us+m2",
+      "speed": 118,
+      "pitch": 38
+    }
   ]
 }
