@@ -16,6 +16,7 @@ def main() -> int:
     parser.add_argument("--manifest", default="content/episodes/season_01_episode_01.json")
     parser.add_argument("--output", default="renders/season_01_episode_01.mp4")
     parser.add_argument("--report", default="production/season_01_episode_01_readiness.md")
+    parser.add_argument("--plan", default="content/episodes/season_01_episode_01_asset_plan.json", help="asset-plan JSON used by prompts command")
     parser.add_argument("--format", choices=["landscape", "vertical"], default="landscape")
     parser.add_argument("--execute", action="store_true", help="perform rendering; otherwise only show the plan")
     args = parser.parse_args()
@@ -39,8 +40,8 @@ def main() -> int:
         return 0 if report["ready_to_render"] else 2
     if args.command == "prompts":
         output = export_prompt_sheet(
-            "content/episodes/season_01_episode_01_asset_plan.json",
-            "production/season_01_episode_01_prompt_sheet.md",
+            args.plan,
+            args.output if args.output.endswith(".md") else "production/season_01_episode_01_prompt_sheet.md",
         )
         print(f"Prompt sheet exported: {output}")
         return 0
