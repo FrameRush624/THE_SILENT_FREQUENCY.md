@@ -63,3 +63,21 @@ SF_DRY_RUN=false python -m silent_frequency render --format landscape --execute
 Outputs default to `renders/season_01_episode_01.mp4`; when scenes contain `caption` text, a matching `.srt` subtitle sidecar is written beside the video. Scene durations drive both the video timing and subtitle timing. Shorts use `--format vertical` and a Shorts manifest. FFmpeg must be installed and available on PATH.
 
 **Safety:** Rendering is local and opt-in. This stage does not generate AI images/voices, spend money, or upload/publish to YouTube. YouTube publishing remains disabled.
+
+
+## Shorts production prompt sheets
+
+Each of the first three Shorts now has a vertical 9:16 visual and sound-design asset plan:
+- `content/shorts/short_01_camera_09_asset_plan.json`
+- `content/shorts/short_02_the_voice_asset_plan.json`
+- `content/shorts/short_03_subject_017_asset_plan.json`
+
+Export a copy-ready prompt sheet for any Short with the reusable CLI options:
+
+```bash
+python -m silent_frequency prompts --plan content/shorts/short_01_camera_09_asset_plan.json --prompt-output production/short_01_camera_09_prompts.md
+python -m silent_frequency prompts --plan content/shorts/short_02_the_voice_asset_plan.json --prompt-output production/short_02_the_voice_prompts.md
+python -m silent_frequency prompts --plan content/shorts/short_03_subject_017_asset_plan.json --prompt-output production/short_03_subject_017_prompts.md
+```
+
+These plans are production instructions, not rendered media. Text overlays, timestamps, captions and end cards are intentionally reserved for editing so generated images do not contain misspelled text.
