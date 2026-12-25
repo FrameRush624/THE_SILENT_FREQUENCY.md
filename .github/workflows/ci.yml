@@ -15,3 +15,5 @@ jobs:
       - run: python -m pip install -e ".[dev]"
       - run: python -m silent_frequency validate
       - run: python -m pytest
+      - run: python -m silent_frequency shorts-prompts
+      - run: python -m silent_frequency generate-sfx --audio-output "$RUNNER_TEMP/silent-frequency-sfx"
