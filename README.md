@@ -108,3 +108,14 @@ python -m silent_frequency shorts-prompts
 ```
 
 This writes the three Markdown production briefs into `production/` without calling any external service.
+
+
+## Generate original sound effects for free
+
+The project includes a Python-standard-library sound generator. It creates original WAV files locally; no external audio API, paid library, or subscription is involved.
+
+```bash
+python -m silent_frequency generate-sfx
+```
+
+The command writes six reusable mono WAV effects to `assets/audio/sfx/`: radio static, fluorescent hum, low-frequency drone, CCTV alert beep, analog glitch, and apartment room tone. These are sound-design layers, not character dialogue or final mixes.
