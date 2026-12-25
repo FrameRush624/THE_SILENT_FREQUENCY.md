@@ -12,7 +12,7 @@ from .config import Settings
 from .continuity import validate_canon
 from .renderer import load_render_plan, render_video
 from .subtitles import generate_srt
-from .voice import synthesize_voice_script
+from .voice import synthesize_espeak_script, synthesize_voice_script
 from .youtube import upload_video
 from .youtube_auth import create_local_oauth_env
 from .config import load_env_file
@@ -29,7 +29,8 @@ def main() -> int:
     parser.add_argument("--audio-output", default="assets/audio/sfx", help="directory for generated offline sound effects")
     parser.add_argument("--mix-plan", default="content/audio/shorts_mix_plan.json", help="JSON plan for offline audio mixing")
     parser.add_argument("--voice-script", default="content/audio/voice_lines.json", help="JSON dialogue script for local Piper synthesis")
-    parser.add_argument("--voice-executable", default="piper", help="local Piper executable name or path")
+    parser.add_argument("--voice-executable", default="piper", help="local voice executable name or path")
+    parser.add_argument("--voice-engine", choices=["piper", "espeak-ng"], default="piper", help="offline local voice engine")
     parser.add_argument("--voice-output", default="assets/audio/voices", help="directory for generated dialogue WAV files")
     parser.add_argument("--image-plan", default="content/episodes/season_01_episode_01_asset_plan.json", help="visual asset plan for local ComfyUI generation")
     parser.add_argument("--image-output", default="assets/generated/episode_01", help="directory for generated scene images")
@@ -110,22 +111,16 @@ def main() -> int:
             print(f"Scene audio mixed: {output}")
         return 0
     if args.command == "voice":
-        outputs = synthesize_voice_script(
-            args.voice_script,
-            args.voice_output,
-            executable=args.voice_executable,
-        )
+        synthesize = synthesize_voice_script if args.voice_engine == "piper" else synthesize_espeak_script
+        outputs = synthesize(args.voice_script, args.voice_output, executable=args.voice_executable)
         for output in outputs:
             print(f"Dialogue generated: {output}")
         return 0
     if args.command == "prepare-shorts-audio":
         sfx = generate_sound_pack(args.audio_output)
         print(f"Generated {len(sfx)} original sound effects.")
-        voices = synthesize_voice_script(
-            args.voice_script,
-            args.voice_output,
-            executable=args.voice_executable,
-        )
+        synthesize = synthesize_voice_script if args.voice_engine == "piper" else synthesize_espeak_script
+        voices = synthesize(args.voice_script, args.voice_output, executable=args.voice_executable)
         print(f"Generated {len(voices)} dialogue WAV files.")
         mixes = execute_mix_plan(args.mix_plan)
         print(f"Created {len(mixes)} scene audio mixes.")
