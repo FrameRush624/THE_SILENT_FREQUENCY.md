@@ -134,6 +134,18 @@ python -m silent_frequency voice
 The generated WAV files are written to `assets/audio/voices/`. No cloud TTS endpoint or paid API is used. Piper installation: https://github.com/OHF-Voice/piper1-gpl. Read its voice licensing guide before choosing a model: https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md. Do not assume that a freely downloadable model is commercially licensed.
 
 
+## Character-specific offline voice direction
+
+The dialogue script stores a separate eSpeak NG voice, speaking rate, and pitch for each character. This gives the offline preview pass distinct character profiles without a cloud TTS service. The Camera 09 warning uses a slower, lower-pitched voice profile. These are synthetic scratch voices, not final human performances; listen to the WAVs and adjust the profiles before release.
+
+eSpeak NG preview synthesis is available with:
+
+```bash
+python -m silent_frequency voice --voice-engine espeak-ng --voice-executable espeak-ng
+```
+
+Piper remains an optional alternative when a locally installed ONNX voice model has a verified license suitable for the intended YouTube use. Do not publish a voice model until its license is checked.
+
 ## Build the Shorts scene audio mixes
 
 After generating the sound pack and dialogue WAVs, combine them into per-scene audio tracks:
