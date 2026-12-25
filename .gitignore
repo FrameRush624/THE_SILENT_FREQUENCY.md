@@ -18,3 +18,4 @@ models/piper/*.onnx.json
 client_secrets*.json
 .token*
 token.json
+client_secret.json
