@@ -16,7 +16,8 @@
       "time": "1998-10-17 03:17",
       "duration_seconds": 40,
       "beat": "Daniel's voice comes through a damaged radio.",
-      "caption": "DANIEL (RADIO): Ethan... can you hear me?"
+      "caption": "DANIEL (RADIO): Ethan... can you hear me?",
+      "image": "../../assets/generated/episode_01/scene_01.png"
     },
     {
       "id": 2,
@@ -24,77 +25,88 @@
       "time": "2029 23:42",
       "duration_seconds": 40,
       "beat": "Ethan recognizes his missing brother's voice.",
-      "caption": "ETHAN: That's impossible. Daniel?"
+      "caption": "ETHAN: That's impossible. Daniel?",
+      "image": "../../assets/generated/episode_01/scene_02.png"
     },
     {
       "id": 3,
       "name": "The File",
       "duration_seconds": 40,
       "beat": "Ethan finds Blackwood records.",
-      "caption": "BLACKWOOD RESEARCH FACILITY — CLOSED 1998"
+      "caption": "BLACKWOOD RESEARCH FACILITY — CLOSED 1998",
+      "image": "../../assets/generated/episode_01/scene_03.png"
     },
     {
       "id": 4,
       "name": "The Warning",
       "duration_seconds": 40,
       "beat": "Daniel says: You already came here once.",
-      "caption": "DANIEL (RADIO): You already came here once."
+      "caption": "DANIEL (RADIO): You already came here once.",
+      "image": "../../assets/generated/episode_01/scene_04.png"
     },
     {
       "id": 5,
       "name": "The Photograph",
       "duration_seconds": 40,
       "beat": "A third figure appears in a 2004 family photo.",
-      "caption": "FAMILY PHOTO — SUMMER 2004"
+      "caption": "FAMILY PHOTO — SUMMER 2004",
+      "image": "../../assets/generated/episode_01/scene_05.png"
     },
     {
       "id": 6,
       "name": "Subject 017",
       "duration_seconds": 40,
       "beat": "A file bearing Ethan's name was archived in 1974.",
-      "caption": "SUBJECT 017 — ETHAN COLE — ARCHIVED: 1974"
+      "caption": "SUBJECT 017 — ETHAN COLE — ARCHIVED: 1974",
+      "image": "../../assets/generated/episode_01/scene_06.png"
     },
     {
       "id": 7,
       "name": "Camera 09",
       "duration_seconds": 40,
       "beat": "1998 CCTV shows a man resembling Ethan.",
-      "caption": "CAMERA 09 — OCT 17, 1998 — 03:17:04"
+      "caption": "CAMERA 09 — OCT 17, 1998 — 03:17:04",
+      "image": "../../assets/generated/episode_01/scene_07.png"
     },
     {
       "id": 8,
       "name": "Dr. Hart",
       "duration_seconds": 40,
       "beat": "Evelyn Hart warns Ethan by phone.",
-      "caption": "DR. HART: If you hear him again, do not answer."
+      "caption": "DR. HART: If you hear him again, do not answer.",
+      "image": "../../assets/generated/episode_01/scene_08.png"
     },
     {
       "id": 9,
       "name": "Audio Isolation",
       "duration_seconds": 40,
       "beat": "A hidden voice says: He's not alone.",
-      "caption": "UNKNOWN VOICE: He's not alone."
+      "caption": "UNKNOWN VOICE: He's not alone.",
+      "image": "../../assets/generated/episode_01/scene_09.png"
     },
     {
       "id": 10,
       "name": "Second Recording",
       "duration_seconds": 40,
       "beat": "An unknown man says: He's listening again.",
-      "caption": "UNKNOWN MALE: He's listening again."
+      "caption": "UNKNOWN MALE: He's listening again.",
+      "image": "../../assets/generated/episode_01/scene_10.png"
     },
     {
       "id": 11,
       "name": "Decision",
       "duration_seconds": 40,
       "beat": "Ethan decides to go to Blackwood.",
-      "caption": "ETHAN: I'm going to Blackwood."
+      "caption": "ETHAN: I'm going to Blackwood.",
+      "image": "../../assets/generated/episode_01/scene_11.png"
     },
     {
       "id": 12,
       "name": "Final Transmission",
       "duration_seconds": 40,
       "beat": "The Observer is visible in Ethan's apartment hallway.",
-      "caption": "DANIEL (RADIO): You're too late. He's already here."
+      "caption": "DANIEL (RADIO): You're too late. He's already here.",
+      "image": "../../assets/generated/episode_01/scene_12.png"
     }
   ],
   "status": "timed_outline"
