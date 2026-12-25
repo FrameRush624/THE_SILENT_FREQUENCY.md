@@ -15,3 +15,6 @@ dist/
 assets/generated/
 models/piper/*.onnx
 models/piper/*.onnx.json
+client_secrets*.json
+.token*
+token.json
