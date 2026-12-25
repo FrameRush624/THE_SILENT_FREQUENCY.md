@@ -12,11 +12,14 @@ from .continuity import validate_canon
 from .renderer import load_render_plan, render_video
 from .subtitles import generate_srt
 from .voice import synthesize_voice_script
+from .youtube import upload_video
+from .youtube_auth import create_local_oauth_env
+from .config import load_env_file
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="silent-frequency")
-    parser.add_argument("command", choices=["validate", "status", "render", "prompts", "shorts-prompts", "generate-sfx", "mix-audio", "voice", "prepare-shorts-audio", "generate-images", "generate-shorts-images", "audit"], nargs="?", default="status")
+    parser.add_argument("command", choices=["validate", "status", "render", "prompts", "shorts-prompts", "generate-sfx", "mix-audio", "voice", "prepare-shorts-audio", "generate-images", "generate-shorts-images", "youtube-auth", "upload", "audit"], nargs="?", default="status")
     parser.add_argument("--manifest", default="content/episodes/season_01_episode_01.json")
     parser.add_argument("--output", default="renders/season_01_episode_01.mp4")
     parser.add_argument("--report", default="production/season_01_episode_01_readiness.md")
@@ -33,12 +36,38 @@ def main() -> int:
     parser.add_argument("--comfy-url", default="http://127.0.0.1:8188", help="local ComfyUI server URL")
     parser.add_argument("--format", choices=["landscape", "vertical"], default="landscape")
     parser.add_argument("--execute", action="store_true", help="perform rendering; otherwise only show the plan")
+    parser.add_argument("--env-file", default=".env.local", help="local secrets file; never commit this file")
+    parser.add_argument("--oauth-client", default="client_secret.json", help="Google OAuth Desktop client JSON")
+    parser.add_argument("--metadata", default="content/youtube/metadata_episode_01.json", help="YouTube metadata JSON")
+    parser.add_argument("--privacy", choices=["private", "unlisted", "public"], default="private")
+    parser.add_argument("--confirm-public", action="store_true", help="explicitly confirm public publication")
     args = parser.parse_args()
+    if args.command in {"upload", "youtube-auth"} and Path(args.env_file).is_file():
+        load_env_file(args.env_file)
     settings = Settings.from_env()
     if args.command == "status":
         print(f"Environment: {settings.environment}")
         print(f"Mode: {'DRY RUN' if settings.dry_run else 'LIVE'}")
         print("Publishing: disabled in M1")
+        return 0
+    if args.command == "youtube-auth":
+        output = create_local_oauth_env(args.oauth_client, args.env_file)
+        print(f"Local OAuth credentials saved to: {output}")
+        print("Keep this file private and never commit it.")
+        return 0
+    if args.command == "upload":
+        metadata_path = Path(args.metadata)
+        metadata = __import__("json").loads(metadata_path.read_text(encoding="utf-8"))
+        result = upload_video(
+            args.output, metadata, settings,
+            privacy_status=args.privacy,
+            captions_path=Path(args.output).with_suffix(".srt"),
+            confirm_publication=args.confirm_public,
+        )
+        print(f"Uploaded video ID: {result['video_id']}")
+        print(f"Privacy: {args.privacy}")
+        if result.get("caption_id"):
+            print(f"Caption track ID: {result['caption_id']}")
         return 0
     if args.command == "audit":
         report = audit_episode(
