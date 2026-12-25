@@ -6,6 +6,7 @@ from .asset_tools import export_prompt_sheet
 from .audio import generate_sound_pack
 from .audio_mix import execute_mix_plan
 from .audit import audit_episode, format_audit_report
+from .comfyui import generate_from_asset_plan
 from .config import Settings
 from .continuity import validate_canon
 from .renderer import load_render_plan, render_video
@@ -15,7 +16,7 @@ from .voice import synthesize_voice_script
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="silent-frequency")
-    parser.add_argument("command", choices=["validate", "status", "render", "prompts", "shorts-prompts", "generate-sfx", "mix-audio", "voice", "prepare-shorts-audio", "audit"], nargs="?", default="status")
+    parser.add_argument("command", choices=["validate", "status", "render", "prompts", "shorts-prompts", "generate-sfx", "mix-audio", "voice", "prepare-shorts-audio", "generate-images", "generate-shorts-images", "audit"], nargs="?", default="status")
     parser.add_argument("--manifest", default="content/episodes/season_01_episode_01.json")
     parser.add_argument("--output", default="renders/season_01_episode_01.mp4")
     parser.add_argument("--report", default="production/season_01_episode_01_readiness.md")
@@ -26,6 +27,10 @@ def main() -> int:
     parser.add_argument("--voice-script", default="content/audio/voice_lines.json", help="JSON dialogue script for local Piper synthesis")
     parser.add_argument("--voice-executable", default="piper", help="local Piper executable name or path")
     parser.add_argument("--voice-output", default="assets/audio/voices", help="directory for generated dialogue WAV files")
+    parser.add_argument("--image-plan", default="content/episodes/season_01_episode_01_asset_plan.json", help="visual asset plan for local ComfyUI generation")
+    parser.add_argument("--image-output", default="assets/generated/episode_01", help="directory for generated scene images")
+    parser.add_argument("--checkpoint", default="", help="locally installed ComfyUI checkpoint filename")
+    parser.add_argument("--comfy-url", default="http://127.0.0.1:8188", help="local ComfyUI server URL")
     parser.add_argument("--format", choices=["landscape", "vertical"], default="landscape")
     parser.add_argument("--execute", action="store_true", help="perform rendering; otherwise only show the plan")
     args = parser.parse_args()
@@ -94,6 +99,34 @@ def main() -> int:
         print(f"Generated {len(voices)} dialogue WAV files.")
         mixes = execute_mix_plan(args.mix_plan)
         print(f"Created {len(mixes)} scene audio mixes.")
+        return 0
+    if args.command == "generate-images":
+        if not args.checkpoint:
+            print("Missing --checkpoint. Use a locally installed model with a license that permits your intended use.")
+            return 2
+        outputs = generate_from_asset_plan(
+            args.image_plan, args.image_output, args.checkpoint,
+            video_format=args.format, base_url=args.comfy_url,
+        )
+        for output in outputs:
+            print(f"Scene image generated: {output}")
+        return 0
+    if args.command == "generate-shorts-images":
+        if not args.checkpoint:
+            print("Missing --checkpoint. Use a locally installed model with a license that permits your intended use.")
+            return 2
+        jobs = [
+            ("content/shorts/short_01_camera_09_asset_plan.json", "assets/generated/short_01_camera_09"),
+            ("content/shorts/short_02_the_voice_asset_plan.json", "assets/generated/short_02_the_voice"),
+            ("content/shorts/short_03_subject_017_asset_plan.json", "assets/generated/short_03_subject_017"),
+        ]
+        for plan_path, output_dir in jobs:
+            outputs = generate_from_asset_plan(
+                plan_path, output_dir, args.checkpoint,
+                video_format="vertical", base_url=args.comfy_url,
+            )
+            for output in outputs:
+                print(f"Short image generated: {output}")
         return 0
     if args.command == "render":
         plan = load_render_plan(args.manifest, args.format)
