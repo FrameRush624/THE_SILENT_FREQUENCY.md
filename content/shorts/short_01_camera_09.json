@@ -1,0 +1,18 @@
+{
+  "id": "short_01_camera_09",
+  "title": "CAMERA 09",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "duration_target_seconds": 35,
+  "story_beat": "A CCTV motion alert reveals a faceless silhouette closer to the camera in the next frame.",
+  "dialogue": [
+    "You're not supposed to see me."
+  ],
+  "end_card": "THE SILENT FREQUENCY — SIGNAL LOST",
+  "continuity": [
+    "The Observer is silent and nonviolent.",
+    "CCTV timestamp motif: 03:17.",
+    "No clear facial features."
+  ],
+  "status": "scripted"
+}
