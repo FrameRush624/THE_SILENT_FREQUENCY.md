@@ -4,6 +4,7 @@ from pathlib import Path
 
 from .asset_tools import export_prompt_sheet
 from .audio import generate_sound_pack
+from .audio_mix import execute_mix_plan
 from .audit import audit_episode, format_audit_report
 from .config import Settings
 from .continuity import validate_canon
@@ -14,13 +15,14 @@ from .voice import synthesize_voice_script
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="silent-frequency")
-    parser.add_argument("command", choices=["validate", "status", "render", "prompts", "shorts-prompts", "generate-sfx", "voice", "audit"], nargs="?", default="status")
+    parser.add_argument("command", choices=["validate", "status", "render", "prompts", "shorts-prompts", "generate-sfx", "mix-audio", "voice", "audit"], nargs="?", default="status")
     parser.add_argument("--manifest", default="content/episodes/season_01_episode_01.json")
     parser.add_argument("--output", default="renders/season_01_episode_01.mp4")
     parser.add_argument("--report", default="production/season_01_episode_01_readiness.md")
     parser.add_argument("--plan", default="content/episodes/season_01_episode_01_asset_plan.json", help="asset-plan JSON used by prompts command")
     parser.add_argument("--prompt-output", default="production/season_01_episode_01_prompt_sheet.md", help="Markdown output path for prompts command")
     parser.add_argument("--audio-output", default="assets/audio/sfx", help="directory for generated offline sound effects")
+    parser.add_argument("--mix-plan", default="content/audio/shorts_mix_plan.json", help="JSON plan for offline audio mixing")
     parser.add_argument("--voice-script", default="content/audio/voice_lines.json", help="JSON dialogue script for local Piper synthesis")
     parser.add_argument("--voice-executable", default="piper", help="local Piper executable name or path")
     parser.add_argument("--voice-output", default="assets/audio/voices", help="directory for generated dialogue WAV files")
@@ -66,6 +68,11 @@ def main() -> int:
         outputs = generate_sound_pack(args.audio_output)
         for output in outputs:
             print(f"Sound effect generated: {output}")
+        return 0
+    if args.command == "mix-audio":
+        outputs = execute_mix_plan(args.mix_plan)
+        for output in outputs:
+            print(f"Scene audio mixed: {output}")
         return 0
     if args.command == "voice":
         outputs = synthesize_voice_script(
