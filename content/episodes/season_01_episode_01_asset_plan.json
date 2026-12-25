@@ -1,0 +1,150 @@
+{
+  "project": "The Silent Frequency",
+  "episode_id": "s01e01_the_signal",
+  "global_visual_rules": {
+    "style": "photorealistic 3D game-cinematic psychological horror, grounded 1990s/2020s production design, subtle film grain, restrained contrast, realistic materials, cinematic low-key lighting",
+    "continuity": "Keep Ethan Cole consistent: 32-year-old lean man, short messy dark-brown hair, hazel eyes, light stubble, charcoal jacket, black shirt. The Observer is a silent faceless human silhouette in dark clothing.",
+    "negative_prompt": "cartoon, anime, illustration, low-poly, exaggerated monster, gore, blood, visible text, subtitles, watermark, logo, extra fingers, distorted anatomy, oversaturated colors",
+    "text_policy": "Generate clean readable environments and props without legible generated text. Add all dates, labels, UI and dialogue later in editing."
+  },
+  "scenes": [
+    {
+      "scene_id": 1,
+      "name": "Unknown Frequency",
+      "visual_prompt": "1998 archival security room at 3:17 AM, a damaged beige CRT monitor and old analog radio on a metal desk, empty institutional room, fluorescent light flicker, subtle VHS noise, unsettling stillness, no people visible, cinematic close-up, 16:9 composition",
+      "camera": "slow push-in toward radio speaker",
+      "audio_cues": [
+        "low electrical hum",
+        "radio static slowly rising",
+        "male voice filtered through narrow-band radio: Ethan... can you hear me?",
+        "hard cut to silence"
+      ]
+    },
+    {
+      "scene_id": 2,
+      "name": "The Apartment",
+      "visual_prompt": "A modest modern apartment in Pennsylvania at night, Ethan Cole sitting alone beside a desk radio, charcoal jacket and black shirt, warm desk lamp fighting cold blue window light, rain on glass, photorealistic cinematic medium shot, 16:9",
+      "camera": "slow lateral dolly toward Ethan",
+      "audio_cues": [
+        "distant rain",
+        "room tone",
+        "radio static under dialogue",
+        "Ethan whispers: That's impossible. Daniel?"
+      ]
+    },
+    {
+      "scene_id": 3,
+      "name": "The File",
+      "visual_prompt": "Close-up of a worn classified Blackwood Research Facility folder spread across a dark wooden desk, old paper photographs, stamped archive tabs but no readable text, desk lamp pool of light, dust motes, investigative thriller mood, photorealistic macro detail",
+      "camera": "top-down drift across folder and photographs",
+      "audio_cues": [
+        "paper movement",
+        "soft fluorescent buzz",
+        "low sub-bass pulse begins"
+      ]
+    },
+    {
+      "scene_id": 4,
+      "name": "The Warning",
+      "visual_prompt": "Ethan alone in the apartment listening to a vintage radio, face half-lit, deep dark hallway behind him, shallow depth of field, the empty corridor feels watched, realistic cinematic close-up",
+      "camera": "very slow push toward Ethan, hallway remains in frame",
+      "audio_cues": [
+        "radio crackle",
+        "Daniel filtered voice: You already came here once.",
+        "brief high-frequency tone after the line"
+      ]
+    },
+    {
+      "scene_id": 5,
+      "name": "The Photograph",
+      "visual_prompt": "A faded 2004 family snapshot on a desk, ordinary family posed outside a modest house, a barely noticeable third human silhouette reflected in a dark window behind them, analog photo texture, no legible writing, photorealistic evidence close-up",
+      "camera": "slow macro push toward the window reflection",
+      "audio_cues": [
+        "paper slide",
+        "subtle camera shutter memory sting",
+        "low reversed breath"
+      ]
+    },
+    {
+      "scene_id": 6,
+      "name": "Subject 017",
+      "visual_prompt": "An old psychiatric research archive drawer pulled open, one aged manila patient folder with a blank label area, brittle paper, metal filing cabinets receding into darkness, a cold overhead light, 1970s institutional atmosphere, cinematic close-up",
+      "camera": "slow tilt down into open drawer",
+      "audio_cues": [
+        "metal drawer scrape",
+        "paper rustle",
+        "single low impact when folder is revealed"
+      ]
+    },
+    {
+      "scene_id": 7,
+      "name": "Camera 09",
+      "visual_prompt": "Black-and-white 1998 CCTV hallway footage inside a deserted research facility, timestamp area left blank for post-production, distant human figure resembling Ethan standing at the far end, analog scanlines, compression artifacts, fixed surveillance perspective",
+      "camera": "locked security camera; no camera movement",
+      "audio_cues": [
+        "CCTV electrical hiss",
+        "distant fluorescent buzz",
+        "one frame-drop glitch",
+        "low tone"
+      ]
+    },
+    {
+      "scene_id": 8,
+      "name": "Dr. Hart",
+      "visual_prompt": "Dr. Evelyn Hart, guarded woman around 48 with short dark-brown hair threaded with grey, dark professional coat, seated in a dim office with closed blinds, one side of face lit by monitor glow, realistic psychological thriller portrait",
+      "camera": "slow restrained push-in, direct eye line just off camera",
+      "audio_cues": [
+        "telephone line hiss",
+        "Dr Hart: If you hear him again, do not answer.",
+        "line disconnect click"
+      ]
+    },
+    {
+      "scene_id": 9,
+      "name": "Audio Isolation",
+      "visual_prompt": "Close-up of audio waveform equipment and cassette deck in a dark apartment, analog meters glowing softly, headphones on desk, reflections in glass, no readable interface text, photorealistic cinematic detail",
+      "camera": "slow slide across tape deck toward dark reflection",
+      "audio_cues": [
+        "isolated radio hiss",
+        "spectral tone sweep",
+        "unknown whisper: He's not alone.",
+        "silence"
+      ]
+    },
+    {
+      "scene_id": 10,
+      "name": "Second Recording",
+      "visual_prompt": "A second cassette recorder on the desk, its tape reels turning, empty apartment background falling into darkness, subtle shadow shape barely perceptible at the far doorway, realistic low-key lighting",
+      "camera": "slow rack focus from turning reels to doorway",
+      "audio_cues": [
+        "cassette motor",
+        "unknown male voice: He's listening again.",
+        "abrupt tape stop"
+      ]
+    },
+    {
+      "scene_id": 11,
+      "name": "Decision",
+      "visual_prompt": "Ethan Cole standing by apartment door in charcoal jacket, keys and flashlight in hand, tense but determined, narrow hallway beyond door with cold overhead light, cinematic over-shoulder composition",
+      "camera": "slow dolly backward as door opens",
+      "audio_cues": [
+        "keys",
+        "jacket movement",
+        "distant thunder",
+        "music pulse builds then cuts"
+      ]
+    },
+    {
+      "scene_id": 12,
+      "name": "Final Transmission",
+      "visual_prompt": "View from inside Ethan's dark apartment toward the open hallway, the Observer a faceless dark human silhouette standing motionless at the far end, no attack pose, no visible face, realistic perspective, oppressive silence, cinematic wide shot",
+      "camera": "locked-off frame; Observer remains perfectly still",
+      "audio_cues": [
+        "radio static",
+        "Daniel filtered voice: You're too late. He's already here.",
+        "03:17 clock tick stops",
+        "final low-frequency hit then silence"
+      ]
+    }
+  ]
+}
