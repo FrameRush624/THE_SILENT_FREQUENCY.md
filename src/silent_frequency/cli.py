@@ -1,5 +1,6 @@
 """Command-line entry point."""
 import argparse
+import json
 from pathlib import Path
 
 from .asset_tools import export_prompt_sheet
@@ -57,7 +58,7 @@ def main() -> int:
         return 0
     if args.command == "upload":
         metadata_path = Path(args.metadata)
-        metadata = __import__("json").loads(metadata_path.read_text(encoding="utf-8"))
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
         result = upload_video(
             args.output, metadata, settings,
             privacy_status=args.privacy,
