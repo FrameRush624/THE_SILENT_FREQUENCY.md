@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 
 from .asset_tools import export_prompt_sheet
+from .audio import generate_sound_pack
 from .audit import audit_episode, format_audit_report
 from .config import Settings
 from .continuity import validate_canon
@@ -12,12 +13,13 @@ from .subtitles import generate_srt
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="silent-frequency")
-    parser.add_argument("command", choices=["validate", "status", "render", "prompts", "shorts-prompts", "audit"], nargs="?", default="status")
+    parser.add_argument("command", choices=["validate", "status", "render", "prompts", "shorts-prompts", "generate-sfx", "audit"], nargs="?", default="status")
     parser.add_argument("--manifest", default="content/episodes/season_01_episode_01.json")
     parser.add_argument("--output", default="renders/season_01_episode_01.mp4")
     parser.add_argument("--report", default="production/season_01_episode_01_readiness.md")
     parser.add_argument("--plan", default="content/episodes/season_01_episode_01_asset_plan.json", help="asset-plan JSON used by prompts command")
     parser.add_argument("--prompt-output", default="production/season_01_episode_01_prompt_sheet.md", help="Markdown output path for prompts command")
+    parser.add_argument("--audio-output", default="assets/audio/sfx", help="directory for generated offline sound effects")
     parser.add_argument("--format", choices=["landscape", "vertical"], default="landscape")
     parser.add_argument("--execute", action="store_true", help="perform rendering; otherwise only show the plan")
     args = parser.parse_args()
@@ -55,6 +57,11 @@ def main() -> int:
         for plan_path, output_path in jobs:
             output = export_prompt_sheet(plan_path, output_path)
             print(f"Prompt sheet exported: {output}")
+        return 0
+    if args.command == "generate-sfx":
+        outputs = generate_sound_pack(args.audio_output)
+        for output in outputs:
+            print(f"Sound effect generated: {output}")
         return 0
     if args.command == "render":
         plan = load_render_plan(args.manifest, args.format)
