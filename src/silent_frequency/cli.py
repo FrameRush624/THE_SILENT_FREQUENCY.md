@@ -2,7 +2,8 @@
 import argparse
 from pathlib import Path
 
-from .asset_tools import export_prompt_sheet\nfrom .audit import audit_episode, format_audit_report
+from .asset_tools import export_prompt_sheet
+from .audit import audit_episode, format_audit_report
 from .config import Settings
 from .continuity import validate_canon
 from .renderer import load_render_plan, render_video
@@ -13,7 +14,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(prog="silent-frequency")
     parser.add_argument("command", choices=["validate", "status", "render", "prompts", "audit"], nargs="?", default="status")
     parser.add_argument("--manifest", default="content/episodes/season_01_episode_01.json")
-    parser.add_argument("--output", default="renders/season_01_episode_01.mp4")\n    parser.add_argument("--report", default="production/season_01_episode_01_readiness.md")
+    parser.add_argument("--output", default="renders/season_01_episode_01.mp4")
+    parser.add_argument("--report", default="production/season_01_episode_01_readiness.md")
     parser.add_argument("--format", choices=["landscape", "vertical"], default="landscape")
     parser.add_argument("--execute", action="store_true", help="perform rendering; otherwise only show the plan")
     args = parser.parse_args()
@@ -23,7 +25,18 @@ def main() -> int:
         print(f"Mode: {'DRY RUN' if settings.dry_run else 'LIVE'}")
         print("Publishing: disabled in M1")
         return 0
-    if args.command == "audit":\n        report = audit_episode(\n            "content/episodes/season_01_episode_01.json",\n            "content/episodes/season_01_episode_01_asset_plan.json",\n        )\n        rendered = format_audit_report(report)\n        report_path = Path(args.report)\n        report_path.parent.mkdir(parents=True, exist_ok=True)\n        report_path.write_text(rendered, encoding="utf-8")\n        print(rendered)\n        print(f"Report saved: {report_path}")\n        return 0 if report["ready_to_render"] else 2\n    if args.command == "prompts":
+    if args.command == "audit":
+        report = audit_episode(
+            "content/episodes/season_01_episode_01.json",
+            "content/episodes/season_01_episode_01_asset_plan.json",
+        )
+        rendered = format_audit_report(report)
+        report_path = Path(args.report)
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.write_text(rendered, encoding="utf-8")
+        print(rendered)
+        print(f"Report saved: {report_path}")
+        return 0 if report["ready_to_render"] else 2\n    if args.command == "prompts":
         output = export_prompt_sheet(
             "content/episodes/season_01_episode_01_asset_plan.json",
             "production/season_01_episode_01_prompt_sheet.md",
