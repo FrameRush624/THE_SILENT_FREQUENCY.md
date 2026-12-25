@@ -1,0 +1,77 @@
+{
+  "id": "s01e01_the_signal",
+  "season": 1,
+  "episode": 1,
+  "title": "The Signal",
+  "target_runtime_minutes": [
+    8,
+    10
+  ],
+  "aspect_ratio": "16:9",
+  "timeline_year": 2029,
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Unknown Frequency",
+      "time": "1998-10-17 03:17",
+      "beat": "Daniel's voice comes through a damaged radio."
+    },
+    {
+      "id": 2,
+      "name": "The Apartment",
+      "time": "2029 23:42",
+      "beat": "Ethan recognizes his missing brother's voice."
+    },
+    {
+      "id": 3,
+      "name": "The File",
+      "beat": "Ethan finds Blackwood records."
+    },
+    {
+      "id": 4,
+      "name": "The Warning",
+      "beat": "Daniel says: You already came here once."
+    },
+    {
+      "id": 5,
+      "name": "The Photograph",
+      "beat": "A third figure appears in a 2004 family photo."
+    },
+    {
+      "id": 6,
+      "name": "Subject 017",
+      "beat": "A file bearing Ethan's name was archived in 1974."
+    },
+    {
+      "id": 7,
+      "name": "Camera 09",
+      "beat": "1998 CCTV shows a man resembling Ethan."
+    },
+    {
+      "id": 8,
+      "name": "Dr. Hart",
+      "beat": "Evelyn Hart warns Ethan by phone."
+    },
+    {
+      "id": 9,
+      "name": "Audio Isolation",
+      "beat": "A hidden voice says: He's not alone."
+    },
+    {
+      "id": 10,
+      "name": "Second Recording",
+      "beat": "An unknown man says: He's listening again."
+    },
+    {
+      "id": 11,
+      "name": "Decision",
+      "beat": "Ethan decides to go to Blackwood."
+    },
+    {
+      "id": 12,
+      "name": "Final Transmission",
+      "beat": "The Observer is visible in Ethan's apartment hallway."
+    }
+  ],
+  "status": "outline"
+}
