@@ -1,0 +1,20 @@
+{
+  "id": "short_03_subject_017",
+  "title": "SUBJECT 017",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "duration_target_seconds": 40,
+  "story_beat": "A classified patient file identifies Ethan Cole as Subject 017, with an archive creation date of 1974.",
+  "on_screen_text": [
+    "BLACKWOOD RESEARCH FACILITY",
+    "SUBJECT 017",
+    "ETHAN COLE",
+    "ARCHIVE CREATED: 1974"
+  ],
+  "end_card": "THE FILE PREDATES HIS BIRTH.",
+  "continuity": [
+    "Ethan was born in 1997.",
+    "Do not explain the anomaly."
+  ],
+  "status": "scripted"
+}
