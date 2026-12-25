@@ -4,12 +4,12 @@ from pathlib import Path
 from .config import Settings
 from .continuity import validate_canon
 from .renderer import load_render_plan, render_video
-from .subtitles import generate_srt
+from .subtitles import generate_srt\nfrom .asset_tools import export_prompt_sheet
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="silent-frequency")
-    parser.add_argument("command", choices=["validate", "status", "render"], nargs="?", default="status")
+    parser.add_argument("command", choices=["validate", "status", "render", "prompts"], nargs="?", default="status")
     parser.add_argument("--manifest", default="content/episodes/season_01_episode_01.json")
     parser.add_argument("--output", default="renders/season_01_episode_01.mp4")
     parser.add_argument("--format", choices=["landscape", "vertical"], default="landscape")
@@ -21,7 +21,7 @@ def main() -> int:
         print(f"Mode: {'DRY RUN' if settings.dry_run else 'LIVE'}")
         print("Publishing: disabled in M1")
         return 0
-    if args.command == "render":
+    if args.command == "prompts":\n        output = export_prompt_sheet(\n            "content/episodes/season_01_episode_01_asset_plan.json",\n            "production/season_01_episode_01_prompt_sheet.md",\n        )\n        print(f"Prompt sheet exported: {output}")\n        return 0\n    if args.command == "render":
         plan = load_render_plan(args.manifest, args.format)
         print(f"Format: {plan.width}x{plan.height} at {plan.fps} fps")
         print(f"Scenes: {len(plan.scenes)}")
