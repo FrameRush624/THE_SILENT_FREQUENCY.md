@@ -81,3 +81,21 @@ python -m silent_frequency prompts --plan content/shorts/short_03_subject_017_as
 ```
 
 These plans are production instructions, not rendered media. Text overlays, timestamps, captions and end cards are intentionally reserved for editing so generated images do not contain misspelled text.
+
+
+## Timed Shorts render manifests
+
+The first three Shorts now have vertical render timelines with caption sidecars:
+- `content/shorts/render_manifests/short_01_camera_09.json` — 35 seconds
+- `content/shorts/render_manifests/short_02_the_voice.json` — 35 seconds
+- `content/shorts/render_manifests/short_03_subject_017.json` — 40 seconds
+
+Preview each render plan (this does not create a video):
+
+```bash
+python -m silent_frequency render --manifest content/shorts/render_manifests/short_01_camera_09.json --format vertical --output renders/short_01_camera_09.mp4
+python -m silent_frequency render --manifest content/shorts/render_manifests/short_02_the_voice.json --format vertical --output renders/short_02_the_voice.mp4
+python -m silent_frequency render --manifest content/shorts/render_manifests/short_03_subject_017.json --format vertical --output renders/short_03_subject_017.mp4
+```
+
+The referenced PNGs are deliberate asset slots under `assets/shorts/`; rendering stays blocked until those actual image files exist. The commands also create matching SRT sidecars after media is supplied.
