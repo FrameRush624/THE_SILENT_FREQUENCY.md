@@ -86,15 +86,18 @@ def synthesize_espeak_script(
         line_id = str(line.get("id", f"line_{index:02d}")).strip()
         voice = str(line.get("voice", "en-us")).strip()
         speed = int(line.get("speed", 140))
+        pitch = int(line.get("pitch", 50))
         if not text:
             raise ValueError(f"voice line {index} is missing text")
         if not line_id or any(char not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-" for char in line_id):
             raise ValueError(f"voice line {index} has an unsafe id")
         if not 80 <= speed <= 260:
             raise ValueError(f"voice line {index} speed must be between 80 and 260")
+        if not 0 <= pitch <= 99:
+            raise ValueError(f"voice line {index} pitch must be between 0 and 99")
         output = destination / f"{line_id}.wav"
         subprocess.run(
-            [command, "-v", voice, "-s", str(speed), "-w", str(output), text],
+            [command, "-v", voice, "-s", str(speed), "-p", str(pitch), "-w", str(output), text],
             check=True,
             capture_output=True,
             text=True,
