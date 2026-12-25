@@ -1,0 +1,31 @@
+{
+  "id": "short_02_the_voice",
+  "format": "vertical",
+  "fps": 30,
+  "scenes": [
+    {
+      "name": "Radio in the Dark",
+      "duration_seconds": 8,
+      "image": "../../../assets/shorts/short_02_the_voice/scene_01.png",
+      "caption": "INCOMING TRANSMISSION"
+    },
+    {
+      "name": "Signal Lock",
+      "duration_seconds": 8,
+      "image": "../../../assets/shorts/short_02_the_voice/scene_02.png",
+      "caption": "SIGNAL SOURCE: UNKNOWN"
+    },
+    {
+      "name": "Daniel's Voice",
+      "duration_seconds": 10,
+      "image": "../../../assets/shorts/short_02_the_voice/scene_03.png",
+      "caption": "DON'T LET ETHAN COME HERE."
+    },
+    {
+      "name": "Someone Listening",
+      "duration_seconds": 9,
+      "image": "../../../assets/shorts/short_02_the_voice/scene_04.png",
+      "caption": "WHO IS LISTENING?"
+    }
+  ]
+}
