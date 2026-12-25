@@ -132,3 +132,14 @@ python -m silent_frequency voice
 ```
 
 The generated WAV files are written to `assets/audio/voices/`. No cloud TTS endpoint or paid API is used. Piper installation: https://github.com/OHF-Voice/piper1-gpl. Read its voice licensing guide before choosing a model: https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md. Do not assume that a freely downloadable model is commercially licensed.
+
+
+## Build the Shorts scene audio mixes
+
+After generating the sound pack and dialogue WAVs, combine them into per-scene audio tracks:
+
+```bash
+python -m silent_frequency mix-audio --mix-plan content/audio/shorts_mix_plan.json
+```
+
+The mix plan creates 12 WAV files under `assets/audio/scenes/` and the three vertical render manifests already point to those files. Run the render-plan commands above after adding the matching scene images.
