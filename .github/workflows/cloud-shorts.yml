@@ -1,0 +1,44 @@
+name: Build The Silent Frequency Shorts
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/cloud_short_builder.py"
+      - "content/shorts/**"
+      - ".github/workflows/cloud-shorts.yml"
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: silent-frequency-cloud-shorts
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Install free system tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+      - name: Install Python image library
+        run: python -m pip install --disable-pip-version-check Pillow==11.1.0
+      - name: Render three original vertical Shorts
+        run: python scripts/cloud_short_builder.py
+      - name: Verify video outputs
+        run: |
+          set -e
+          for f in dist/camera_09.mp4 dist/the_voice.mp4 dist/subject_017.mp4; do
+            test -s "$f"
+            ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"
+          done
+      - name: Upload finished videos
+        uses: actions/upload-artifact@v4
+        with:
+          name: silent-frequency-shorts
+          path: dist/*.mp4
+          if-no-files-found: error
+          retention-days: 7
