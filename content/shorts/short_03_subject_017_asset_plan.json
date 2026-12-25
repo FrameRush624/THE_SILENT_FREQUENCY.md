@@ -1,0 +1,16 @@
+{
+  "project":"The Silent Frequency",
+  "episode_id":"short_03_subject_017",
+  "global_visual_rules":{
+    "style":"photorealistic 3D game-cinematic archival psychological horror, vertical 9:16, 1970s institutional records office, aged paper, muted sepia and cold fluorescent light",
+    "continuity":"The file belongs to Blackwood Research Facility. Keep the subject folder and filing cabinet consistent. The anomaly is the date 1974 attached to Ethan Cole, born 1997.",
+    "negative_prompt":"cartoon, anime, illustration, gore, blood, readable generated text, subtitles, watermark, logo, modern office supplies, fantasy symbols",
+    "text_policy":"All file labels, Subject 017, Ethan Cole, archive date 1974 and end card must be composited in editing; generated pages should have blank label areas."
+  },
+  "scenes":[
+    {"scene_id":1,"name":"Archive Drawer","visual_prompt":"Vertical close-up of a heavy 1970s metal psychiatric archive drawer sliding open in a dim institutional records room, rows of worn manila folders, dust floating in cold fluorescent light, realistic filmic detail.","camera":"Slow tilt down following the drawer opening.","audio_cues":["metal drawer scrape","fluorescent buzz","paper rustle"]},
+    {"scene_id":2,"name":"The Folder","visual_prompt":"A single aged manila patient folder placed on a scratched metal desk, blank unmarked label area facing camera, gloved archivist hand partly visible, shallow depth of field, no readable writing.","camera":"Slow overhead push-in toward blank folder label.","audio_cues":["folder placed on desk","paper friction","low ominous tone begins"]},
+    {"scene_id":3,"name":"The Name","visual_prompt":"Extreme close-up of the blank folder label area and old paper fibers, one corner stained by age, enough clean negative space for post-production type, cinematic macro photography.","camera":"Locked macro shot; allow post-production text overlay.","audio_cues":["subtle heartbeat-like thump","high-frequency room tone","brief silence"]},
+    {"scene_id":4,"name":"The Photograph","visual_prompt":"A small old patient photograph tucked inside the open folder, image shows an indistinct young male silhouette with facial features obscured by age and shadow, archival paper texture, no legible writing.","camera":"Slow push toward photograph, then hold on darkened face area.","audio_cues":["paper slide","low impact on reveal","final silence under end card"]}
+  ]
+}
