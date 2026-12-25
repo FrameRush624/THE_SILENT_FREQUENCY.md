@@ -143,3 +143,12 @@ python -m silent_frequency mix-audio --mix-plan content/audio/shorts_mix_plan.js
 ```
 
 The mix plan creates 12 WAV files under `assets/audio/scenes/` and the three vertical render manifests already point to those files. Run the render-plan commands above after adding the matching scene images.
+
+
+To run the three audio stages together after Piper and a properly licensed local voice model are installed, use:
+
+```bash
+python -m silent_frequency prepare-shorts-audio
+```
+
+This generates the procedural sound pack, synthesizes the dialogue list, then builds all 12 scene mixes. It does not render video or publish anything.
