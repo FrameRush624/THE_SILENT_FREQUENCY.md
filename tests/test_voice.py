@@ -69,3 +69,13 @@ def test_synthesize_espeak_rejects_unsafe_speed(tmp_path: Path, monkeypatch):
     monkeypatch.setattr(voice.shutil, "which", lambda _: "espeak-ng")
     with pytest.raises(ValueError, match="speed"):
         voice.synthesize_espeak_script(script, tmp_path / "out")
+
+
+def test_synthesize_espeak_rejects_unsafe_pitch(tmp_path: Path, monkeypatch):
+    script = tmp_path / "lines.json"
+    script.write_text(json.dumps({
+        "lines": [{"id": "line", "pitch": 120, "text": "Hello"}]
+    }), encoding="utf-8")
+    monkeypatch.setattr(voice.shutil, "which", lambda _: "espeak-ng")
+    with pytest.raises(ValueError, match="pitch"):
+        voice.synthesize_espeak_script(script, tmp_path / "out")
