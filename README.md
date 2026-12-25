@@ -99,3 +99,12 @@ python -m silent_frequency render --manifest content/shorts/render_manifests/sho
 ```
 
 The referenced PNGs are deliberate asset slots under `assets/shorts/`; rendering stays blocked until those actual image files exist. The commands also create matching SRT sidecars after media is supplied.
+
+
+Export all three Shorts prompt sheets in one command:
+
+```bash
+python -m silent_frequency shorts-prompts
+```
+
+This writes the three Markdown production briefs into `production/` without calling any external service.
