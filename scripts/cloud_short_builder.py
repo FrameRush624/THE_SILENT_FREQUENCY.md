@@ -34,7 +34,7 @@ SHORTS = [
             ("INCOMING TRANSMISSION", "UNKNOWN FREQUENCY // 04.7 MHz", "REC 001  |  03:17", "radio"),
             ("SIGNAL FOUND", "SOURCE: BLACKWOOD FACILITY", "AUDIO RECOVERY  |  01%", "wave"),
             ("DANIEL COLE", "VOICE MATCH: 98.2%", "ARCHIVE 1998", "radio"),
-            (""DON'T LET ETHAN COME HERE."", "REPEAT DETECTED", "AUDIO RECOVERY  |  02%", "wave"),
+            ("DON'T LET ETHAN COME HERE.", "REPEAT DETECTED", "AUDIO RECOVERY  |  02%", "wave"),
             ("THEN WHO JUST SAID HIS NAME?", "TRANSMISSION ENDED", "NO RETURN SIGNAL", "static"),
         ],
         "voice":"Don't let Ethan come here. He's listening."
