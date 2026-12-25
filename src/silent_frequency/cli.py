@@ -36,7 +36,8 @@ def main() -> int:
         report_path.write_text(rendered, encoding="utf-8")
         print(rendered)
         print(f"Report saved: {report_path}")
-        return 0 if report["ready_to_render"] else 2\n    if args.command == "prompts":
+        return 0 if report["ready_to_render"] else 2
+    if args.command == "prompts":
         output = export_prompt_sheet(
             "content/episodes/season_01_episode_01_asset_plan.json",
             "production/season_01_episode_01_prompt_sheet.md",
