@@ -15,7 +15,7 @@ from .voice import synthesize_voice_script
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="silent-frequency")
-    parser.add_argument("command", choices=["validate", "status", "render", "prompts", "shorts-prompts", "generate-sfx", "mix-audio", "voice", "audit"], nargs="?", default="status")
+    parser.add_argument("command", choices=["validate", "status", "render", "prompts", "shorts-prompts", "generate-sfx", "mix-audio", "voice", "prepare-shorts-audio", "audit"], nargs="?", default="status")
     parser.add_argument("--manifest", default="content/episodes/season_01_episode_01.json")
     parser.add_argument("--output", default="renders/season_01_episode_01.mp4")
     parser.add_argument("--report", default="production/season_01_episode_01_readiness.md")
@@ -82,6 +82,18 @@ def main() -> int:
         )
         for output in outputs:
             print(f"Dialogue generated: {output}")
+        return 0
+    if args.command == "prepare-shorts-audio":
+        sfx = generate_sound_pack(args.audio_output)
+        print(f"Generated {len(sfx)} original sound effects.")
+        voices = synthesize_voice_script(
+            args.voice_script,
+            args.voice_output,
+            executable=args.voice_executable,
+        )
+        print(f"Generated {len(voices)} dialogue WAV files.")
+        mixes = execute_mix_plan(args.mix_plan)
+        print(f"Created {len(mixes)} scene audio mixes.")
         return 0
     if args.command == "render":
         plan = load_render_plan(args.manifest, args.format)
