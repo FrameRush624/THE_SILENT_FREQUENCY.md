@@ -43,12 +43,14 @@ def test_synthesize_espeak_script_uses_local_engine(tmp_path: Path, monkeypatch)
     script = tmp_path / "lines.json"
     script.write_text(json.dumps({
         "lines": [
-            {"id": "daniel_warning", "voice": "en-us", "speed": 125, "text": "Do not come here."}
+            {"id": "daniel_warning", "voice": "en-us+m2", "speed": 125, "pitch": 35, "text": "Do not come here."}
         ]
     }), encoding="utf-8")
     monkeypatch.setattr(voice.shutil, "which", lambda _: "espeak-ng")
 
+    fake_args = []
     def fake_run(args, **kwargs):
+        fake_args.extend(args)
         output = Path(args[args.index("-w") + 1])
         output.write_bytes(b"fake wav")
 
@@ -56,6 +58,7 @@ def test_synthesize_espeak_script_uses_local_engine(tmp_path: Path, monkeypatch)
     outputs = voice.synthesize_espeak_script(script, tmp_path / "out")
     assert outputs[0].name == "daniel_warning.wav"
     assert outputs[0].is_file()
+    assert "-p" in fake_args
 
 
 def test_synthesize_espeak_rejects_unsafe_speed(tmp_path: Path, monkeypatch):
