@@ -1,0 +1,17 @@
+{
+  "id": "short_02_the_voice",
+  "title": "THE VOICE",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "duration_target_seconds": 35,
+  "story_beat": "A damaged radio recording plays Daniel's voice, warning someone not to let Ethan come to Blackwood.",
+  "dialogue": [
+    "Don't let Ethan come here."
+  ],
+  "end_card": "WHO IS LISTENING?",
+  "continuity": [
+    "Daniel's voice is heard only when Ethan is alone.",
+    "Audio may lie."
+  ],
+  "status": "scripted"
+}
