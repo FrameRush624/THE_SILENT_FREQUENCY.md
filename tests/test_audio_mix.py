@@ -3,8 +3,6 @@ import struct
 import wave
 from pathlib import Path
 
-import pytest
-
 from silent_frequency.audio_mix import execute_mix_plan, mix_wav_files
 
 
@@ -45,10 +43,14 @@ def test_mix_plan_resolves_relative_paths(tmp_path: Path):
     assert outputs[0].is_file()
 
 
-def test_mix_rejects_different_sample_rates(tmp_path: Path):
-    first = tmp_path / "first.wav"
-    second = tmp_path / "second.wav"
-    write_test_wav(first, [100], 8000)
-    write_test_wav(second, [100], 16000)
-    with pytest.raises(ValueError, match="same sample rate"):
-        mix_wav_files([{"path": first}, {"path": second}], tmp_path / "out.wav")
+def test_mix_resamples_lower_rate_dialogue_to_highest_track_rate(tmp_path: Path):
+    first = tmp_path / "ambience.wav"
+    second = tmp_path / "dialogue.wav"
+    write_test_wav(first, [1000] * 8, 16000)
+    write_test_wav(second, [500] * 4, 8000)
+    output = mix_wav_files([{"path": first}, {"path": second}], tmp_path / "out.wav")
+
+    with wave.open(str(output), "rb") as wav:
+        assert wav.getframerate() == 16000
+        # Both tracks represent 0.5 seconds; output stays at the higher rate.
+        assert wav.getnframes() == 8
