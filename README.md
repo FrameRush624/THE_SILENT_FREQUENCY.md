@@ -152,3 +152,25 @@ python -m silent_frequency prepare-shorts-audio
 ```
 
 This generates the procedural sound pack, synthesizes the dialogue list, then builds all 12 scene mixes. It does not render video or publish anything.
+
+
+## Local image generation (no paid API)
+
+For actual scene stills, the project can connect to a ComfyUI server running on your own PC. ComfyUI and the model run locally; the project sends prompts to `http://127.0.0.1:8188` and saves returned PNGs into the repository's ignored `assets/generated/` folders. No hosted image-generation API is called.
+
+1. Install ComfyUI locally and place a compatible checkpoint in its `models/checkpoints/` folder.
+2. Check the checkpoint's license before using it in public or monetized videos.
+3. Start ComfyUI with its local server enabled.
+4. Generate the Episode 1 landscape images:
+
+```bash
+python -m silent_frequency generate-images --checkpoint YOUR_LOCAL_CHECKPOINT.safetensors --format landscape
+```
+
+5. Generate the 12 images for the first three vertical Shorts:
+
+```bash
+python -m silent_frequency generate-shorts-images --checkpoint YOUR_LOCAL_CHECKPOINT.safetensors
+```
+
+The image adapter uses ComfyUI's local `/prompt`, `/history/{prompt_id}`, and `/view` API routes. Generation speed and quality depend on your PC and chosen model. The project does not download a model automatically or assume that a model is commercially licensed.
