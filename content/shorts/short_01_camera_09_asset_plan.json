@@ -1,0 +1,16 @@
+{
+  "project":"The Silent Frequency",
+  "episode_id":"short_01_camera_09",
+  "global_visual_rules":{
+    "style":"photorealistic 3D game-cinematic analog horror, vertical 9:16, monochrome archival CCTV, authentic late-1990s surveillance optics, restrained grain and compression artifacts",
+    "continuity":"The Observer is a faceless human silhouette in dark clothing, motionless and nonviolent. Same empty Blackwood corridor and fixed Camera 09 viewpoint throughout.",
+    "negative_prompt":"cartoon, anime, illustration, gore, blood, monster anatomy, visible face, readable generated text, subtitles, watermark, logo, color CCTV, handheld camera",
+    "text_policy":"Add CCTV timestamp, motion alert, frame labels, captions and end card in editing; never ask image generation to render readable text."
+  },
+  "scenes":[
+    {"scene_id":1,"name":"Empty Corridor","visual_prompt":"Vertical 9:16 fixed black-and-white 1998 security camera view of a long empty institutional research-facility corridor, ceiling fluorescent panels, closed doors, deep vanishing point, slight analog noise, no people.","camera":"Absolutely locked CCTV framing; no camera movement.","audio_cues":["quiet electrical CCTV hiss","distant fluorescent ballast buzz","subtle room tone"]},
+    {"scene_id":2,"name":"Motion Alert","visual_prompt":"Exact same corridor and fixed surveillance framing; a tiny faceless dark human silhouette is barely visible at the far end, standing perfectly still, with no other environmental changes.","camera":"Locked CCTV; preserve identical composition to previous scene.","audio_cues":["short motion-detection alert beep","static crackle","brief silence"]},
+    {"scene_id":3,"name":"Closer Frame","visual_prompt":"Exact same corridor and camera framing; the same faceless dark silhouette is now noticeably closer to the camera despite no visible movement, still motionless, analog frame tearing at image edges.","camera":"Locked CCTV; match scene 1 geometry precisely.","audio_cues":["single frame-skip glitch","low-frequency pulse","hard cut to silence"]},
+    {"scene_id":4,"name":"Direct Warning","visual_prompt":"Same corridor, silhouette near mid-distance facing the camera, face remains completely featureless black, no movement, oppressive empty space around it, vertical surveillance composition.","camera":"Locked CCTV; hold final image for readable post-production caption.","audio_cues":["whisper, dry and close: You're not supposed to see me.","CCTV hiss abruptly cuts","two seconds of silence"]}
+  ]
+}
