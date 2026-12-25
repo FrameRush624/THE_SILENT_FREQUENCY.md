@@ -43,6 +43,7 @@ def upload_video(
     captions_path: str | Path | None = None,
     confirm_publication: bool = False,
 ) -> dict[str, str]:
+    settings.validate_upload()
     if privacy_status not in {"private", "unlisted", "public"}:
         raise ValueError("privacy_status must be private, unlisted, or public")
     if privacy_status == "public" and not confirm_publication:
