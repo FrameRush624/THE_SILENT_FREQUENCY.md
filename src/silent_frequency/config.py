@@ -2,6 +2,25 @@
 from dataclasses import dataclass
 import os
 
+
+def load_env_file(path: str) -> None:
+    """Load simple KEY=VALUE secrets without overriding existing environment values."""
+    from pathlib import Path
+
+    env_path = Path(path)
+    if not env_path.is_file():
+        raise FileNotFoundError(f"Environment file not found: {env_path}")
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
 @dataclass(frozen=True)
 class Settings:
     environment: str = "development"
