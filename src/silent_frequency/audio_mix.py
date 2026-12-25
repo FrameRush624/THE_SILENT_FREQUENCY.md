@@ -8,6 +8,24 @@ from pathlib import Path
 from typing import Any
 
 
+def _resample(samples: list[int], source_rate: int, target_rate: int) -> list[int]:
+    """Linearly resample mono PCM samples while preserving their duration."""
+    if source_rate == target_rate or not samples:
+        return samples
+    target_count = max(1, round(len(samples) * target_rate / source_rate))
+    if len(samples) == 1:
+        return samples * target_count
+    converted: list[int] = []
+    scale = source_rate / target_rate
+    for index in range(target_count):
+        position = min(index * scale, len(samples) - 1)
+        left = int(position)
+        right = min(left + 1, len(samples) - 1)
+        fraction = position - left
+        converted.append(round(samples[left] * (1.0 - fraction) + samples[right] * fraction))
+    return converted
+
+
 def mix_wav_files(
     tracks: list[dict[str, Any]],
     output_path: str | Path,
@@ -15,7 +33,7 @@ def mix_wav_files(
     if not tracks:
         raise ValueError("at least one audio track is required")
     loaded: list[tuple[list[int], int, float]] = []
-    sample_rate: int | None = None
+    sample_rates: list[int] = []
     for index, track in enumerate(tracks, start=1):
         path = Path(track["path"])
         gain = float(track.get("gain", 1.0))
@@ -25,17 +43,22 @@ def mix_wav_files(
             if wav.getnchannels() != 1 or wav.getsampwidth() != 2 or wav.getcomptype() != "NONE":
                 raise ValueError(f"track {index} must be uncompressed 16-bit mono PCM WAV")
             rate = wav.getframerate()
-            if sample_rate is not None and rate != sample_rate:
-                raise ValueError("all audio tracks must use the same sample rate")
-            sample_rate = rate
+            sample_rates.append(rate)
             raw = wav.readframes(wav.getnframes())
         count = len(raw) // 2
         samples = list(struct.unpack("<" + "h" * count, raw)) if count else []
         loaded.append((samples, rate, gain))
 
-    frame_count = max(len(samples) for samples, _, _ in loaded)
+    # Prefer the highest input rate so lower-rate dialogue (e.g. eSpeak NG)
+    # can be mixed with 44.1 kHz generated ambience without failing the pipeline.
+    sample_rate = max(sample_rates)
+    normalized = [
+        (_resample(samples, rate, sample_rate), gain)
+        for samples, rate, gain in loaded
+    ]
+    frame_count = max(len(samples) for samples, _ in normalized)
     mixed = [0.0] * frame_count
-    for samples, _, gain in loaded:
+    for samples, gain in normalized:
         for index, value in enumerate(samples):
             mixed[index] += value * gain
     peak = max((abs(value) for value in mixed), default=0.0)
@@ -46,7 +69,7 @@ def mix_wav_files(
     with wave.open(str(output), "wb") as wav:
         wav.setnchannels(1)
         wav.setsampwidth(2)
-        wav.setframerate(sample_rate or 44100)
+        wav.setframerate(sample_rate)
         frames = bytearray()
         for value in mixed:
             frames.extend(struct.pack("<h", max(-32768, min(32767, round(value * scale)))))
