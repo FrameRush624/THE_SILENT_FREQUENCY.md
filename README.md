@@ -125,10 +125,10 @@ The command writes six reusable mono WAV effects to `assets/audio/sfx/`: radio s
 
 Dialogue can be synthesized offline with the open-source Piper CLI. Install Piper locally and download an ONNX voice model plus its matching JSON config. Check the individual voice model card before using it in monetized YouTube content; voice licenses can differ.
 
-The dialogue list is in `content/audio/voice_lines.json`. Update each `model` path to the ONNX file you have placed under `models/piper/`, then run:
+The dialogue list is in `content/audio/voice_lines.json`. Replace the placeholder model path in `content/audio/voice_lines.json` with a locally installed ONNX voice model whose complete training-data license chain permits commercial YouTube use, then run:
 
 ```bash
 python -m silent_frequency voice
 ```
 
-The generated WAV files are written to `assets/audio/voices/`. No cloud TTS endpoint or paid API is used. Piper installation and usage reference: https://github.com/networkedaudio/piperTTS
+The generated WAV files are written to `assets/audio/voices/`. No cloud TTS endpoint or paid API is used. Piper installation: https://github.com/OHF-Voice/piper1-gpl. Read its voice licensing guide before choosing a model: https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/LICENSING.md. Do not assume that a freely downloadable model is commercially licensed.
